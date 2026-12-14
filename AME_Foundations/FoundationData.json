@@ -12,6 +12,10 @@
       "description": "The foundation system used",
       "enum": ["Drilled Pier", "Spread Footings"]
     },
+    "FoundationDCR": {
+      "type": "number",
+      "description": "Foundation demand capacity ratio limit"
+    },
     "ConcreteCompressiveStrength_psi": {
       "type": "number",
       "description": "Foundation Concrete compressive strength f'c in psi"
