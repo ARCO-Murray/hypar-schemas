@@ -1,0 +1,50 @@
+{
+  "$id": "https://raw.githubusercontent.com/mkawahara22/hypar-schemas/main/AMECompositeDeck.json",
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "Composite deck and concrete slab of one mezzanine. The deck self weight is not stored here: functions that design against it look it up from the deck, slab, gauge and concrete type.",
+  "title": "AMECompositeDeck",
+  "x-namespace": "Elements",
+  "type": ["object"],
+  "allOf": [{ "$ref": "https://hypar.io/Schemas/Element.json" }],
+  "required": [
+    "CellComplexId",
+    "DeckName",
+    "SlabThicknessIn",
+    "Gauge",
+    "ConcreteType",
+    "FcKsi",
+    "DeckSpanDirection"
+  ],
+  "properties": {
+    "CellComplexId": {
+      "description": "The Id of the mezzanine CellComplex this deck belongs to",
+      "type": "string",
+      "format": "uuid"
+    },
+    "DeckName": {
+      "description": "Name of the composite deck profile, matching a row of the composite_beams.deck_slab table (for example 1.5VL, 2VLI, 3VLI)",
+      "type": "string"
+    },
+    "SlabThicknessIn": {
+      "description": "Total slab thickness (in), including the deck ribs",
+      "type": "number"
+    },
+    "Gauge": {
+      "description": "Gauge of the steel deck",
+      "type": "integer"
+    },
+    "ConcreteType": {
+      "description": "Concrete type: NWC (normal weight) or LWC (light weight)",
+      "type": "string"
+    },
+    "FcKsi": {
+      "description": "Concrete compressive strength f'c (ksi)",
+      "type": "number"
+    },
+    "DeckSpanDirection": {
+      "description": "Global direction the deck spans in plan: X or Y",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
